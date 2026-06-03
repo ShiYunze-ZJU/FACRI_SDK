@@ -1,0 +1,139 @@
+# Generated on Sat Feb  9 13:18:45 2019
+__collection-name__: robot-parameters
+
+# 仿真设置
+use_rc: 1 # simulation 0, real machine 1
+controller_dt: 0.002
+
+# K_ESTOP 0 K_PASSIVE 1 K_RL_LOCOMOTION 2 K_BALANCE_STAND 3 K_SAFETY_DAMPING 15 K_PD_STAND 51
+control_mode: 3
+use_joint_test_RL: 0
+sin_wave_period: 5 # default 5s
+
+# IMU 设置
+IMU_acc_filter_ratio: 0.000001
+IMU_omega_filter_ratio: 0.000001
+foot_vel_filter_ratio: 0.000000001
+
+# end
+
+# motor parameter
+# joint direction 1:positive -1 negative
+# joint_direction:
+#     [1.0, -1.0, -1.0, -1.0, -1.0, -1.0, 1.0, -1.0, 1.0, 1.0, 1.0, -1.0]
+
+joint_direction: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+# joint zero offset
+# joint_zero_offset: [0.0, 0.0, -0.24, 0.48, -0.24, 0.0, 0.0, 0.0, -0.24, 0.48, -0.24, 0.0]
+joint_zero_offset: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+# joint_zero_offset:
+#     [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0]
+
+dof_qdes: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+dof_qddes: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+dof_kp: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+dof_kd: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+dof_tauff: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+# RecoveryStand pitch joint positions
+straight_stand_jpos:
+    [0.0, 0.0, -0.1, 0.2, -0.2, -0.2, 0.0, 0.0, -0.1, 0.2, -0.2, -0.2]
+
+# balance_stand_jpos: [0.0, 0.0, -0.24, 0.48, -0.25, -0.25, 0.0, 0.0, -0.24, 0.48, -0.25, -0.25]
+balance_stand_jpos: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+safety_damper_jpos:
+    [0.0, 0.0, 0.24, -0.48, 0.24, -0.24, 0.0, 0.0, 0.24, -0.48, -0.24, 0.24]
+safety_damper_kd: [
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        2.5,
+        2.5,
+        15.0,
+        15.0,
+        15.0,
+        15.0,
+        2.5,
+        2.5,
+    ] # hip knee ankle
+
+stand_joint_kp:
+    [
+        240.0,
+        240.0,
+        240.0,
+        240.0,
+        200.0,
+        200.0,
+        240.0,
+        240.0,
+        240.0,
+        240.0,
+        200.0,
+        200.0,
+    ]
+stand_joint_kd: [6.0, 6.0, 6.0, 6.0, 1.0, 1.0, 6.0, 6.0, 6.0, 6.0, 1.0, 1.0]
+
+simulation_setting:
+    assets_path: /home/yzt/humanoid/facri/facri_robot_onboard/Robot_Controller/simulation/mujoco_interface/assets/resource/robot/B618_robot
+    urdf: B618_robot_20251205_rl.urdf
+    xml: B618_robot_20251205.xml
+    model_param:
+        num_total_joints: 12
+        num_contacts: 4
+        num_single_contact_dimensions: 2
+
+    sensor:
+        imu_topic: /hardware/imu_info
+
+    actuator:
+        joint_state_topic: /hardware/joint_state
+        joint_command_topic: /hardware/joint_command
+
+# can 设备配置，包括ids和bitrate，每一个can是一条独立的线
+CAN_devices_setting:
+    # 每一个can线的ids和设备类型都不一样，一条can线上会挂多个不同的设备，他们通过can id来区分，因此在此必须要配置好
+    
+    ids_and_type:
+        # E_TAIHU_DEVICE E_EHA_DEVICE E_EMA_DEVICE E_SEENPIN_DEVICE E_DAMIAO_DEVICE E_SEMOTOR_DEVICE
+        # can0: {0x0a: E_EHA_DEVICE, 0x0b: E_EHA_DEVICE} # 左腿
+        # can1: {0x01: E_SEMOTOR_DEVICE, 0x02: E_SEMOTOR_DEVICE, 0x03: E_SEMOTOR_DEVICE, 0x04: E_SEMOTOR_DEVICE}  # 左腿
+        # can2: {0x0c: E_EHA_DEVICE, 0x0d: E_EHA_DEVICE}  # 右腿
+        # can3: {0x05: E_SEMOTOR_DEVICE, 0x06: E_SEMOTOR_DEVICE, 0x07: E_SEMOTOR_DEVICE, 0x08: E_SEMOTOR_DEVICE}  # 右腿
+        
+        # can1: {0xc9: E_DAMIAO_DEVICE, 0xca: E_DAMIAO_DEVICE, 0x09: E_SEMOTOR_DEVICE}
+
+        # can0: {0x0a: E_EHA_DEVICE, 0x0b: E_EHA_DEVICE}
+        # can0: {0x01: E_EMA_DEVICE, 0x02: E_EMA_DEVICE, 0x03: E_EMA_DEVICE, 0x04: E_EMA_DEVICE}
+        # can0: {0x0c: E_EHA_DEVICE, 0x0d: E_EHA_DEVICE}
+
+        # can0: {0x01: E_TAIHU_DEVICE, 0x02: E_TAIHU_DEVICE, 0x03: E_TAIHU_DEVICE, 0x04: E_TAIHU_DEVICE, 0x05: E_TAIHU_DEVICE, 0x06: E_TAIHU_DEVICE, 0x07: E_TAIHU_DEVICE}
+        # can0: {0xCA: E_DAMIAO_DEVICE, 0xC9: E_DAMIAO_DEVICE, 0x09: E_SEMOTOR_DEVICE}
+        # can0: { 0x04: E_EMA_DEVICE}
+        can0: { 0x5a: E_EMA_DEVICE}
+
+    # 每一条can线的bitrate是一样的
+    bitrate: {can0: 1000000, can1: 1000000, can2: 1000000, can3: 1000000, can4: 1000000}   # 必选项
+    # STANDARD_CAN, EXTENDED_CAN, CANFD, CANOPEN
+    # cantype: {can0: STANDARD_CAN, can1: STANDARD_CAN, can2: STANDARD_CAN, can3: STANDARD_CAN, can4: STANDARD_CAN}   # 必选项
+
+    cantype: {can0: EXTENDED_CAN}   # 必选项
+        # can1: 1000000
+    # 钛虎电机的比例系数，因为不同的电机的比例系数不一样，因此需要配置好
+    taihu_id2ratio: {0x01: 101.0, 0x02: 101.0, 0x03: 101.0, 0x04: 101.0, 0x05: 101.0, 0x06: 101.0, 0x07: 81.0}   #如果用钛虎电机，必须要配置好比例系数
+
+    # 自由度的映射，分别确定是哪条can线，以及can id
+    dof: 12 
+    dof2dev_name: {0: can1, 1: can1, 2: can0, 3: can0, 4: can1, 5: can1, 6: can3, 7: can3, 8: can2, 9: can2, 10: can3, 11: can3}
+    dof2idx: {0: 0x01, 1: 0x02, 2: 0x0a, 3: 0x0b, 4: 0x03, 5: 0x04, 6: 0x05, 7: 0x06, 8: 0x0c, 9: 0x0d, 10: 0x07, 11: 0x08}
+
+
+# offset
+## 左髋关节 -0.0205385   -0.0208291   -0.0150171(标零块往前顶)
+## 右髋关节 -0.0218205   -0.0217863   -0.017359 (标零块往前顶)
+
+# knee
+## 左膝关节 -0.0250513    -0.0304188(标零块往前顶)
+## 右膝关节 -0.025188     -0.0305214(标零块往前顶)
